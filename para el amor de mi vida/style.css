@@ -1,0 +1,86 @@
+.para_ti {
+    position: absolute;
+    width: 90%;
+    font-size: 2rem;
+    font-family: "te amo";
+    height: var(--letter-love);
+    transform: translateX(-50%);
+    background: var(--letter);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050515;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'arial', sans-serif;
+}
+
+#espacio {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    perspective: 1000px;
+}
+
+/* estilo de cada estrella */
+.estrella {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3 ease, box-shadow 0.3 ease;
+}
+
+/* efecto de brillo de la estrella */
+.estrella::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* texto que aparece al acercarse */
+.mensaje-estrella {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #ffb6c1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3 ease;
+    border: 1px solid rgba(255, 182, 193, 0.5);
+    white-space: nowrap;
+}
+
+.estrella:hover .mensaje-estrella {
+    opacity: 1;
+}
+
+.centro-galaxia {
+    text-align: center;
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+}
